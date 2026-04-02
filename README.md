@@ -1,0 +1,1 @@
+# Plant-Disease-Detection-using-MobileNetV2-Lightweight-Deep-Learning-
