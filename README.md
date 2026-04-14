@@ -1,140 +1,177 @@
-# Plant Disease Detection using MobileNetV2 (Lightweight Deep Learning)
+# 🧪 Lightweight Transfer Learning for Plant Disease Classification
 
-## Overview
-This project presents a lightweight deep learning approach for plant disease detection using transfer learning. The model classifies plant leaf diseases from tomato and potato crops using the PlantVillage dataset.
+### Using MobileNetV2 and Image Processing
 
-The system combines:
-- Image preprocessing (Tikhonov-based enhancement)
-- Data augmentation
-- Transfer learning using MobileNetV2
-- Fine-tuning for improved performance
+---
 
+##  Overview
 
+This project presents a **lightweight deep learning framework** for plant disease classification using transfer learning. The system is designed to accurately identify diseases in **tomato and potato leaves** using the PlantVillage dataset.
+
+The approach integrates:
+
+* Image preprocessing using **Tikhonov-based enhancement**
+* Data augmentation for improved generalization
+* Transfer learning with **MobileNetV2**
+* Fine-tuning for optimized performance
+
+---
 
 ##  Objective
-To develop an efficient and lightweight model that can accurately detect plant diseases and support real-time agricultural applications.
 
+To develop an **efficient, scalable, and lightweight classification model** capable of supporting **real-time agricultural disease detection**, particularly in resource-constrained environments.
 
+---
 
 ##  Dataset
-- Source: PlantVillage Dataset
-- Classes: 13 (Tomato + Potato)
-- Images per class: 400
-- Total images: 5200
 
-### Data Split:
-- Training: 4160 images (80%)
-- Validation: 520 images (10%)
-- Testing: 520 images (10%)
+* **Source:** PlantVillage Dataset
+* **Classes:** 13 (Tomato and Potato diseases)
+* **Images per class:** 400
+* **Total images:** 5,200
 
+### Data Distribution
 
+* Training: 4,160 images (80%)
+* Validation: 520 images (10%)
+* Testing: 520 images (10%)
+
+---
 
 ##  Methodology
 
-###  Pipeline
-1. Dataset Selection (13 classes)
-2. Dataset Balancing (400 images per class)
-3. Tikhonov-based Image Enhancement
-4. Data Splitting (80/10/10)
-5. Data Augmentation (training only)
-6. Transfer Learning (MobileNetV2)
-7. Model Training and Fine-Tuning
-8. Evaluation (Accuracy, Confusion Matrix, ROC Curve)
+###  Processing Pipeline
 
+1. Dataset selection and filtering (13 classes)
+2. Dataset balancing (uniform distribution across classes)
+3. Image enhancement using Tikhonov regularization
+4. Data splitting (80/10/10)
+5. Data augmentation (applied to training set)
+6. Transfer learning using MobileNetV2 (ImageNet pre-trained)
+7. Model training and fine-tuning
+8. Performance evaluation (classification metrics and visual analysis)
 
+---
 
-## Model Architecture
-- Base Model: MobileNetV2 (ImageNet pre-trained)
-- Input Size: 224x224x3
-- Layers:
-  - Global Average Pooling
-  - Batch Normalization
-  - Dense Layer (ReLU)
-  - Dropout (0.5)
-  - Softmax Output (13 classes)
+##  Model Architecture
 
+* **Base Model:** MobileNetV2 (pre-trained on ImageNet)
+* **Input Size:** 224 × 224 × 3
 
+### Classification Head:
+
+* Global Average Pooling
+* Batch Normalization
+* Dense Layer (ReLU activation)
+* Dropout (0.5)
+* Softmax Output Layer (13 classes)
+
+---
 
 ##  Training Configuration
-- Optimizer: Adam (learning rate = 0.0001)
-- Loss Function: Sparse Categorical Crossentropy
-- Epochs: 20
-- Callbacks:
-  - EarlyStopping
-  - ModelCheckpoint
 
+* **Optimizer:** Adam (learning rate = 1e-4)
+* **Loss Function:** Sparse Categorical Crossentropy
+* **Epochs:** 20
 
+### Callbacks:
+
+* EarlyStopping (to prevent overfitting)
+* ModelCheckpoint (best model saving)
+
+---
 
 ##  Results
 
-| Metric | Value |
-|------|------|
-| Train Accuracy | 92.02% |
-| Validation Accuracy | 88.08% |
-| Test Accuracy | **90.77%** |
-| Precision | 0.92 |
-| Recall | 0.91 |
-| F1-score | 0.91 |
+| Metric              | Value      |
+| ------------------- | ---------- |
+| Train Accuracy      | 92.02%     |
+| Validation Accuracy | 88.08%     |
+| Test Accuracy       | **90.77%** |
+| Precision           | 0.92       |
+| Recall              | 0.91       |
+| F1-score            | 0.91       |
 
-✔ Strong generalization  
-✔ Low overfitting  
-✔ Efficient performance  
+### Key Observations:
 
+* ✔ Strong generalization across unseen data
+* ✔ Minimal overfitting
+* ✔ Consistent performance across multiple disease classes
 
+---
 
-##  Visual Results
+##  Visualizations
 
-###  Balanced Dataset
-<img width="986" height="843" alt="image" src="https://github.com/user-attachments/assets/258bced4-b7ad-445d-b385-a04be300dcdb" />
+### Balanced Dataset Distribution
 
+*(<img width="986" height="843" alt="B_data" src="https://github.com/user-attachments/assets/31c1b242-0f2b-4d0b-947d-a2296c033053" />
+)*
 
-###  Training vs Validation Accuracy
-<img width="846" height="547" alt="image" src="https://github.com/user-attachments/assets/6ca7e5ae-2dc1-4887-a729-83d6dcb03654" />
+### Training vs Validation Accuracy
 
+*(<img width="855" height="547" alt="fine tuned acc" src="https://github.com/user-attachments/assets/c2981d54-bcad-49bc-abfa-3a485347b57d" />
+)*
 
-###  Training vs Validation Loss
-<img width="846" height="547" alt="image" src="https://github.com/user-attachments/assets/7cb49019-6ae9-4926-8b82-c50baf8e7be4" />
+### Training vs Validation Loss
 
+*(<img width="846" height="547" alt="loss" src="https://github.com/user-attachments/assets/de4d0eb4-b937-481b-aa6d-7230d56c3dfb" />
+)*
 
-###  Confusion Matrix
-<img width="1234" height="1170" alt="image" src="https://github.com/user-attachments/assets/d3d0d784-761e-464d-adfb-48bfbf24b17c" />
+### Confusion Matrix
 
+*(<img width="1234" height="1170" alt="CM" src="https://github.com/user-attachments/assets/922b3b8f-ee19-4182-832e-9f6c151df615" />
+)*
 
+### ROC Curve
 
-###  ROC Curve
-<img width="857" height="701" alt="image" src="https://github.com/user-attachments/assets/8cfd129e-96c7-4029-9e70-272e179693c3" />
+*(<img width="857" height="701" alt="ROC" src="https://github.com/user-attachments/assets/81cd8101-8fbd-4fd9-9d1a-22e2c0bfc727" />
+)*
 
+---
 
+##  Key Contributions
 
+* Developed a **lightweight and efficient deep learning model** suitable for real-time deployment
+* Applied **Tikhonov-based image enhancement** to improve feature quality
+* Achieved **robust classification performance** across 13 plant disease classes
+* Demonstrated applicability of AI in **agriculture and biological systems**
 
-##  Key Features
-- Lightweight deep learning model (MobileNetV2)
-- Image enhancement using Tikhonov-based preprocessing
-- Balanced dataset for fair training
-- Strong classification performance across 13 classes
+---
 
+##  Future Work
 
+* Integration of attention mechanisms (e.g., CBAM)
+* Improved classification for visually similar disease categories
+* Deployment on **mobile and edge devices** for real-time usage
 
-##  Future Improvements
-- Use attention mechanisms (e.g., CBAM)
-- Improve classification of similar disease classes
-- Deploy model on mobile or edge devices
+---
 
+##  Tech Stack
 
+* Python
+* TensorFlow / Keras
+* OpenCV
+* NumPy
+* Matplotlib
 
-## Tech Stack
-- Python
-- TensorFlow / Keras
-- OpenCV
-- NumPy
-- Matplotlib
-
-
+---
 
 ##  Author
-Elijah M. Flomo  
 
+**Elijah M. Flomo**
 
+---
 
-##  Support
-If you find this project useful, give it a ⭐ on GitHub!
+##  Research Status
+
+**Manuscript under preparation (unpublished)**
+Code and experimental results are publicly available in this repository.
+
+---
+
+## ⭐ Acknowledgment
+
+If you find this project useful, consider giving it a ⭐ to support the work.
+
+---
+
