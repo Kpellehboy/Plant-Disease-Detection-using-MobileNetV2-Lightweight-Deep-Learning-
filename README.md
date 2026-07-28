@@ -1,4 +1,4 @@
-# 🧪 Lightweight Transfer Learning for Plant Disease Classification
+# 🧪 Automated Classification of Multiclass Plant Disease Using MobileNetV2
 
 ### Using MobileNetV2 and Image Processing
 
