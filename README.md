@@ -164,7 +164,7 @@ To develop an **efficient, scalable, and lightweight classification model** capa
 
 ##  Research Status
 
-**Manuscript under preparation (unpublished)**
+**Paper Accepted for presentation and Publication**
 Code and experimental results are publicly available in this repository.
 
 ---
